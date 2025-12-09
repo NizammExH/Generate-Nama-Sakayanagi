@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Nama Otomatis - Sakayanagi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nickname.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="title-container">
+                    <h1>Generator Nama Otomatis</h1>
+                    <p class="tagline">Buat Nama Pengguna, Karakter, Bisnis, Dan Produk Anda Dengan Otomatis Dan Mudah Gunakan Sekarang!!</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="generator-panel">
+                <h2 class="panel-title"><i class="fas fa-cogs"></i> Pengaturan Nama Otomatis</h2>
+                
+                <div class="form-group">
+                    <label for="category"><i class="fas fa-tag"></i> Kategori</label>
+                    <select id="category">
+                        <option value="username">Username</option>
+                        <option value="character">Character</option>
+                        <option value="business">Business</option>
+                        <option value="company">Company</option>
+                        <option value="brand">Brand</option>
+                        <option value="artistic">Artistic</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="patchloder"><i class="fas fa-list-ol"></i> Masukkan Jumlah Nama Anda :</label>
+                    <div class="patchloder-container">
+                        <div class="patchloder-input">
+                            <input type="number" id="patchloder" min="1" max="70" value="15" style="text-align: center;">
+                        </div>
+                        <div class="patchloder-value" id="patchloderValue">15</div>
+                    </div>
+                    <div style="text-align: center; margin-top: 5px; color: var(--secondary); font-size: 0.9rem;">Patchloder (1-70)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-paint-brush"></i> Style Nama :</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="styleModern" checked>
+                            <label for="styleModern">Modern</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="styleTraditional" checked>
+                            <label for="styleTraditional">Traditional</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="styleMystical">
+                            <label for="styleMystical">Mystical</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="styleTechnology">
+                            <label for="styleTechnology">Technology</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="styleClassic">
+                            <label for="styleClassic">Classic</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="styleAdventure">
+                            <label for="styleAdventure">Adventure</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-font"></i> Format Nama</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="formatSingle" name="format" checked>
+                            <label for="formatSingle">Single Word</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="formatCombination" name="format">
+                            <label for="formatCombination">Combination Of Words</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="formatNumbers" name="format">
+                            <label for="formatNumbers">By Numbers Of Words</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="keyword"><i class="fas fa-key"></i> Kata Kunci (Opsional)</label>
+                    <input type="text" id="keyword" placeholder="Contoh: dragon, tech, moon, star">
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" id="generateBtn">
+                        <i class="fas fa-magic"></i> Generate Nama
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset All
+                    </button>
+                </div>
+                
+                <button class="btn btn-accent" id="surpriseBtn">
+                    <i class="fas fa-random"></i> Generate Kejutan (Random)
+                </button>
+            </div>
+            
+            <div class="results-panel">
+                <div class="results-header">
+                    <h2 class="panel-title"><i class="fas fa-star"></i> Nama Yang Dihasilkan</h2>
+                    <div class="results-count" id="resultsCount">Klik "Generate Nama"</div>
+                </div>
+                
+                <div class="results-container">
+                    <div id="resultsPlaceholder">
+                        <div class="loading">
+                            <i class="fas fa-lightbulb"></i>
+                            <p>Hasil generasi nama akan muncul di sini</p>
+                            <p style="font-size: 0.9rem; margin-top: 10px;">Klik tombol "Generate Nama" untuk memulai</p>
+                        </div>
+                    </div>
+                    <div class="name-list" id="nameList"></div>
+                </div>
+                
+                <div class="favorite-section">
+                    <h3 class="panel-title"><i class="fas fa-heart"></i> Favorit Saya</h3>
+                    <div class="favorite-list" id="favoriteList">
+                        <div id="emptyFavorites" style="color: #aaa;">Belum ada nama favorit. Klik ikon hati pada nama untuk menambahkannya.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Nickname Generation By Sakayanagi</p>
+        </footer>
+    </div>
+
+    <script zrc="nickname.js"></script>
+</body>
+</html>
